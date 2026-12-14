@@ -1,476 +1,433 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>SmartCrop AI</title>
-
-  <link
-    rel="stylesheet"
-    href="/static/styles.css?v=5"
-  >
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DrbyEr — Field Intelligence</title>
+<link href="/static/styles.css?v=16" rel="stylesheet"/>
 </head>
-
 <body>
-
-  <!-- =====================================================
+<!-- =====================================================
        AUTHENTICATION SCREEN
        ===================================================== -->
-
-  <section id="authScreen" class="auth-screen">
-
-    <div class="auth-card">
-
-      <div class="auth-brand">
-
-        <div class="brand-icon">
+<section class="auth-screen" id="authScreen">
+<div class="auth-card">
+<div class="auth-brand">
+<div class="brand-icon">
           🌱
         </div>
-
-        <div>
-          <h1>SmartCrop AI</h1>
-
-          <p>
+<div>
+<h1>DrbyEr</h1>
+<p>
             Explainable multimodal crop-health
             decision support
           </p>
-        </div>
-
-      </div>
-
-
-      <!-- LOGIN -->
-
-      <div id="loginFormContainer">
-
-        <div class="auth-heading">
-
-          <h2>Farmer Login</h2>
-
-          <p>
+</div>
+</div>
+<!-- LOGIN -->
+<div id="loginFormContainer">
+<div class="auth-heading">
+<h2>Farmer Login</h2>
+<p>
             Sign in to access your farm dashboard.
           </p>
-
-        </div>
-
-        <form id="loginForm">
-
-          <label>
+</div>
+<form id="loginForm">
+<label>
             📧 Email
 
-            <input
-              id="loginEmail"
-              type="email"
-              placeholder="Enter your email"
-              required
-            >
-          </label>
-
-
-          <label>
+            <input id="loginEmail" placeholder="Enter your email" required="" type="email"/>
+</label>
+<label>
             🔒 Password
 
-            <input
-              id="loginPassword"
-              type="password"
-              placeholder="Enter your password"
-              required
-            >
-          </label>
-
-
-          <button
-            type="submit"
-            class="auth-button"
-          >
+            <input id="loginPassword" placeholder="Enter your password" required="" type="password"/>
+</label>
+<button class="auth-button" type="submit">
             Login
           </button>
-
-        </form>
-
-
-        <div
-          id="loginMessage"
-          class="auth-message"
-        ></div>
-
-
-        <p class="auth-switch">
+</form>
+<div class="auth-message" id="loginMessage"></div>
+<p class="auth-switch">
 
           New farmer?
 
-          <button
-            id="showRegisterButton"
-            type="button"
-          >
+          <button id="showRegisterButton" type="button">
             Create an account
           </button>
-
-        </p>
-
-      </div>
-
-
-      <!-- REGISTER -->
-
-      <div
-        id="registerFormContainer"
-        class="hidden"
-      >
-
-        <div class="auth-heading">
-
-          <h2>Create Farmer Account</h2>
-
-          <p>
+</p>
+</div>
+<!-- REGISTER -->
+<div class="hidden" id="registerFormContainer">
+<div class="auth-heading">
+<h2>Create Farmer Account</h2>
+<p>
             Save your farm information once and
             use live weather automatically.
           </p>
-
-        </div>
-
-
-        <form id="registerForm">
-
-          <label>
+</div>
+<form id="registerForm">
+<label>
             👨‍🌾 Full Name
 
-            <input
-              id="registerName"
-              type="text"
-              placeholder="Farmer name"
-              required
-            >
-          </label>
-
-
-          <label>
+            <input id="registerName" placeholder="Farmer name" required="" type="text"/>
+</label>
+<label>
             📧 Mobile / Email
 
-            <input
-              id="registerEmail"
-              type="email"
-              placeholder="farmer@example.com"
-              required
-            >
-          </label>
-
-
-          <label>
+            <input id="registerEmail" placeholder="farmer@example.com" required="" type="email"/>
+</label>
+<label>
             🔒 Password
 
-            <input
-              id="registerPassword"
-              type="password"
-              placeholder="Create a password"
-              minlength="6"
-              required
-            >
-          </label>
-
-
-          <label>
+            <input id="registerPassword" minlength="6" placeholder="Create a password" required="" type="password"/>
+</label>
+<label>
             🏡 Farm Name
 
-            <input
-              id="registerFarmName"
-              type="text"
-              placeholder="My Farm"
-              required
-            >
-          </label>
-
-
-          <label>
+            <input id="registerFarmName" placeholder="My Farm" required="" type="text"/>
+</label>
+<label>
             📍 Farm Location
 
-            <input
-              id="registerLocation"
-              type="text"
-              placeholder="Mysuru, Karnataka"
-              required
-            >
-
-            <small>
+            <input id="registerLocation" placeholder="Mysuru, Karnataka" required="" type="text"/>
+<small>
               Enter your village, town, district or city.
               Weather will be obtained automatically.
             </small>
-
-          </label>
-
-
-          <label>
+</label>
+<label>
             🌿 Crop
 
-            <select
-              id="registerCrop"
-              required
-            >
-
-              <option value="rice">
+            <select id="registerCrop" required="">
+<option value="rice">
                 🌾 Rice
               </option>
-
-              <option value="maize">
+<option value="maize">
                 🌽 Maize
               </option>
-
-              <option value="tomato">
+<option value="tomato">
                 🍅 Tomato
               </option>
-
-              <option value="grape">
+<option value="grape">
                 🍇 Grape
               </option>
-
-              <option value="potato">
+<option value="potato">
                 🥔 Potato
               </option>
-
-              <option value="pepper">
+<option value="pepper">
                 🫑 Pepper
               </option>
-
-            </select>
-
-          </label>
-
-
-          <label>
+</select>
+</label>
+<label>
             🆔 Field ID
 
-            <input
-              id="registerFieldId"
-              type="text"
-              placeholder="FIELD-001"
-              value="FIELD-001"
-              required
-            >
-
-          </label>
-
-
-          <button
-            type="submit"
-            class="auth-button"
-          >
+            <input id="registerFieldId" placeholder="FIELD-001" required="" type="text" value="FIELD-001"/>
+</label>
+<button class="auth-button" type="submit">
             Create Account
           </button>
-
-        </form>
-
-
-        <div
-          id="registerMessage"
-          class="auth-message"
-        ></div>
-
-
-        <p class="auth-switch">
+</form>
+<div class="auth-message" id="registerMessage"></div>
+<p class="auth-switch">
 
           Already have an account?
 
-          <button
-            id="showLoginButton"
-            type="button"
-          >
+          <button id="showLoginButton" type="button">
             Login
           </button>
-
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <!-- =====================================================
+</p>
+</div>
+</div>
+</section>
+<!-- =====================================================
        MAIN APPLICATION
        ===================================================== -->
-
-  <div
-    id="appScreen"
-    class="hidden"
-  >
-
-
-    <!-- =====================================================
-         HEADER
-         ===================================================== -->
-
-    <header class="top-header">
-
-      <div class="header-content">
-
-
-        <div class="brand">
-
-          <div class="brand-icon">
-            🌱
-          </div>
-
-          <div>
-
-            <h1>
-              SmartCrop AI
-            </h1>
-
-            <p>
-              Explainable multimodal crop-health
-              risk assessment
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- FARMER MENU -->
-
-        <div class="farmer-menu">
-
-          <div class="farmer-avatar">
+<div class="hidden" id="appScreen"><div class="app-shell"><aside class="sidebar" id="appSidebar">
+<div class="side-brand"><div class="side-mark">✳</div><div><strong>DrbyEr</strong><small>FIELD INTELLIGENCE</small></div></div>
+<div class="side-label">WORKSPACE</div>
+<nav aria-label="Main navigation" class="side-nav">
+<button class="rail-link active" data-page="overview"><span>⌂</span><b>Overview</b></button>
+<button class="rail-link" data-page="monitoring"><span>◉</span><b>Field monitoring</b></button>
+<button class="rail-link" data-page="analysis"><span>✳</span><b>Crop assessment</b></button>
+<button class="rail-link" data-page="weather"><span>☼</span><b>Weather outlook</b></button>
+<button class="rail-link" data-page="history"><span>↗</span><b>Analysis history</b></button>
+</nav>
+<div class="sidebar-foot"><div class="live-dot"></div><span>Assessment engine ready</span><small>Decision-support system</small></div>
+</aside><div class="workspace"><header class="workspace-topbar"><div class="topbar-context"><span class="eyebrow">AGRICULTURAL INTELLIGENCE</span><strong id="pageHeading">Overview</strong></div><div class="farmer-menu topbar-farmer">
+<div class="farmer-avatar">
             👨‍🌾
           </div>
-
-          <div class="farmer-details">
-
-            <strong id="headerFarmerName">
+<div class="farmer-details">
+<strong id="headerFarmerName">
               Farmer
             </strong>
-
-            <span id="headerFarmName">
+<span id="headerFarmName">
               My Farm
             </span>
-
-          </div>
-
-
-          <button
-            id="logoutButton"
-            type="button"
-            class="logout-button"
-          >
+</div>
+<button class="logout-button" id="logoutButton" type="button">
             Logout
           </button>
-
-        </div>
-
-
-      </div>
-
-    </header>
-
-
-
-    <main>
-
-
-      <!-- =====================================================
-           FARM LOCATION
-           ===================================================== -->
-
-      <section
-        id="locationPanel"
-        class="panel location-panel"
-      >
-
-        <div class="location-content">
-
-          <div class="location-icon">
+</div></header><main class="page-content"><section class="app-page" id="page-overview">
+<div class="welcome-hero">
+<div class="hero-copy"><div class="hero-kicker"><span class="live-dot"></span> YOUR FARM, AT A GLANCE</div>
+<h1>Smarter decisions<br/><em>start in the field.</em></h1>
+<p>Crop health insights, local weather context and explainable risk assessment in one workspace.</p>
+<div class="hero-actions"><button class="primary-action" data-go="analysis">Start crop analysis <span>↗</span></button><button class="secondary-action" data-go="weather">View weather outlook</button></div>
+</div>
+<div aria-hidden="true" class="hero-art"><div class="sun-orbit"></div><div class="field-line field-one"></div><div class="field-line field-two"></div><div class="leaf-shape">✦</div><div class="hero-stamp"><strong>01</strong><span>FARM<br/>INTELLIGENCE</span></div></div>
+</div>
+<div class="section-intro"><div><span class="eyebrow">FARM PROFILE</span><h2>Your operation</h2></div><span class="subtle-note">Synced from your farmer account</span></div>
+<section class="farm-location-card" id="locationPanel">
+<div class="location-content">
+<div class="location-icon">
             📍
           </div>
-
-          <div>
-
-            <div class="location-title">
+<div>
+<div class="location-title">
               Farm Location
             </div>
-
-            <div
-              id="farmLocation"
-              class="location-name"
-            >
+<div class="location-name" id="farmLocation">
               Loading farm location...
             </div>
-
-            <div
-              id="weatherUpdateTime"
-              class="location-update"
-            >
+<div class="location-update" id="weatherUpdateTime">
               Loading weather...
             </div>
-
+</div>
+</div>
+</section>
+<div class="overview-grid">
+<article class="metric-tile"><span class="metric-icon">⌖</span><small>ACTIVE FARM</small><strong id="overviewFarmName">Your farm</strong><span id="overviewFarmLocation">Location from profile</span></article>
+<article class="metric-tile"><span class="metric-icon">♧</span><small>PRIMARY CROP</small><strong id="overviewCrop">—</strong><span>Registered crop</span></article>
+<article class="metric-tile"><span class="metric-icon">▦</span><small>FIELD IDENTIFIER</small><strong id="overviewFieldId">—</strong><span>Current field</span></article>
+<article class="metric-tile accent-tile"><span class="metric-icon">✳</span><small>INTELLIGENCE MODE</small><strong>Crop + Weather</strong><span>Image-led decision support</span></article>
+</div>
+<div class="overview-bottom">
+<article class="surface-card overview-next"><div><span class="eyebrow">NEXT STEP</span><h3>Check the health of a crop</h3><p>Upload a clear leaf image to receive a disease prediction, severity estimate, environmental risk context and recommended actions.</p></div><button class="text-action" data-go="analysis">Open Crop assessment <span>→</span></button></article>
+<article class="surface-card overview-weather"><div class="weather-mini-icon">☼</div><div><span class="eyebrow">LOCAL CONDITIONS</span><h3>Weather-aware assessment</h3><p>Use the saved farm location to load the five-day forecast that supports environmental risk assessment.</p><button class="text-action" data-go="weather">Explore forecast →</button></div></article>
+</div>
+</section><section class="app-page page-hidden" id="page-monitoring">
+<div class="page-heading"><div><span class="eyebrow">FIELD MONITORING</span><h1>Understand your crop risk</h1><p>Latest available crop assessment, with its contributing factors and explanation.</p></div><span class="status-chip"><i></i> MODEL-BASED INSIGHT</span></div>
+<div class="monitor-empty" id="monitorEmpty"><div class="empty-symbol">✳</div><h2>No recent assessment yet</h2><p>Run a crop assessment to populate this monitoring view. This workspace reflects uploaded-image analysis and weather-model context; it is not a live field-sensor feed.</p><button class="primary-action" data-go="analysis">Run first analysis <span>↗</span></button></div>
+<div class="monitor-results is-hidden" id="monitorResults"><div class="monitor-kpis">
+<article class="metric-tile"><small>CROP DIAGNOSIS</small><strong id="monitorDisease">—</strong><span>Latest image classification</span></article>
+<article class="metric-tile"><small>SEVERITY</small><strong id="monitorSeverity">—</strong><span>Estimated from image</span></article>
+<article class="metric-tile"><small>COMPOSITE RISK</small><strong id="monitorRisk">—</strong><span>Assessment output</span></article>
+<article class="metric-tile"><small>MODEL CONFIDENCE</small><strong id="monitorConfidence">—</strong><span>Prediction confidence</span></article>
+</div><article class="surface-card monitor-note"><span class="eyebrow">INTERPRETATION</span><h3>Use the result as decision support</h3><p>Review the risk decomposition, explanation and recommended actions in the analysis report. Confirm important field decisions with direct observation or qualified agricultural guidance.</p><button class="text-action" data-go="analysis">Open full assessment →</button></article></div>
+</section><section class="app-page page-hidden" id="page-analysis"><div class="page-heading"><div><span class="eyebrow">IMAGE-BASED ASSESSMENT</span><h1>Crop assessment</h1><p>Upload a leaf image and combine model output with farm weather context.</p></div></div><section class="panel input-panel surface-panel" id="inputPanel">
+<div class="section-heading">
+<div>
+<div class="section-number">
+              02
+            </div>
+<h2>
+              Analyze Field Image
+            </h2>
+<p>
+              Upload a crop leaf image. Environmental
+              conditions are obtained automatically from
+              your saved farm location.
+            </p>
+</div>
+<div class="section-tag">
+            FIELD ANALYSIS
           </div>
+</div>
+<form id="form">
+<div class="analysis-input-layout">
+<!-- =================================================
+                 IMAGE UPLOAD
+                 ================================================= -->
+<div class="upload-area scanner-upload-area">
+<div class="camera-icon">⌁</div>
+<h3>DrbyEr Leaf Scanner</h3>
+<p>Capture a leaf with your camera or choose an existing image.</p>
+<div class="scanner-actions">
+<button class="scanner-action scanner-camera-button" id="openCameraButton" type="button">
+<span aria-hidden="true">◎</span> Scan with camera
+</button>
+<label class="upload-button scanner-gallery-button" for="image">
+<span aria-hidden="true">▧</span> Upload from gallery
+</label>
+<input accept="image/*" id="image" required="" type="file" class="scanner-file-input"/>
+</div>
+<div class="filename" id="filename" aria-live="polite">No image selected</div>
+<img alt="Selected crop leaf preview" class="input-preview hidden" id="inputPreview"/>
+</div>
+<!-- =================================================
+                 FIELD PARAMETERS
+                 ================================================= -->
+<div class="field-inputs">
+<div class="grid">
+<!-- CROP -->
+<label>
 
-        </div>
+                  🌿 Crop
 
-      </section>
+                  <select id="crop">
+<option selected="" value="rice">
+                      🌾 Rice
+                    </option>
+<option value="maize">
+                      🌽 Maize
+                    </option>
+<option value="tomato">
+                      🍅 Tomato
+                    </option>
+<option value="grape">
+                      🍇 Grape
+                    </option>
+<option value="potato">
+                      🥔 Potato
+                    </option>
+<option value="pepper">
+                      🫑 Pepper
+                    </option>
+</select>
+</label>
+<!-- FIELD ID -->
+<label>
 
+                  🆔 Field ID
 
+                  <input id="field" readonly="" value="FIELD-001"/>
+</label>
+<!-- GROWTH STAGE -->
+<label>
 
-      <!-- =====================================================
-           LIVE WEATHER
-           ===================================================== -->
+                  🌱 Growth Stage
 
-      <section
-        id="weatherPanel"
-        class="panel weather-panel"
-      >
+                  <select id="stage">
+<option>
+                      Seedling
+                    </option>
+<option selected="">
+                      Vegetative
+                    </option>
+<option>
+                      Flowering
+                    </option>
+<option>
+                      Fruiting
+                    </option>
+<option>
+                      Maturity
+                    </option>
+</select>
+</label>
+</div>
+<!-- =================================================
+                   AUTOMATIC ENVIRONMENT MESSAGE
+                   ================================================= -->
+<div class="environment-info">
+<div class="environment-info-icon">
+                  🌦️
+                </div>
+<div>
+<strong>
+                    Weather is automatic
+                  </strong>
+<p>
+                    Temperature, humidity, rainfall and
+                    weather-model soil-moisture data will
+                    be obtained from your saved farm location.
+                  </p>
+</div>
+</div>
+<button id="analyzeButton" type="submit">
+<span id="buttonText">
+                  Run Assessment
+                </span>
+<span class="button-arrow">
+                  →
+                </span>
+</button>
+</div>
+</div>
+</form>
+</section>
+<div class="camera-modal hidden" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+  <div class="camera-dialog">
+    <div class="camera-dialog-header">
+      <div><span class="eyebrow">DRBYER LEAF SCANNER</span><h2 id="cameraModalTitle">Capture crop image</h2></div>
+      <button class="camera-close" id="closeCameraButton" type="button" aria-label="Close camera">×</button>
+    </div>
+    <div class="camera-preview-wrap">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div class="camera-placeholder" id="cameraPlaceholder">Starting camera…</div>
+    </div>
+    <p class="camera-help" id="cameraHelp" aria-live="polite">Position one leaf clearly inside the frame, with good natural lighting.</p>
+    <div class="camera-dialog-actions">
+      <button class="camera-secondary-button" id="switchCameraButton" type="button">Switch camera</button>
+      <button class="camera-capture-button" id="capturePhotoButton" type="button" disabled>Capture photo</button>
+    </div>
+  </div>
+</div>
+<section class="result-dashboard surface-panel analysis-result-panel hidden" id="result">
+  <div class="result-topline">
+    <div><span class="eyebrow">FIELD INTELLIGENCE / ASSESSMENT REPORT</span><h2>Crop Health Assessment</h2></div>
+    <div class="result-header-actions"><span class="analysis-complete">✓ ASSESSMENT COMPLETE</span><button class="new-assessment-button" id="newAssessmentButton" type="button">New assessment ↺</button></div>
+  </div>
+  <div class="warning hidden" id="mismatch"></div>
+  <div class="legacy-result-values" aria-hidden="true"><span id="disease"></span><span id="disease-status"></span><span id="conf"></span><span id="risk"></span><span id="confidenceBar"></span></div>
+  <section class="result-hero">
+    <div class="hero-leaf-wrap"><img id="resultLeaf" alt="Uploaded crop leaf" /></div>
+    <div class="hero-copy"><span class="hero-kicker">ASSESSMENT RESULT</span><h1 id="heroDisease">Crop assessment</h1><p id="heroStatus">Review the image-based crop assessment and environmental context.</p>
+      <div class="hero-tags"><span id="heroCrop">🌱 Crop</span><span id="heroStage">🌿 Growth stage</span><span id="heroField">▣ Field ID</span></div>
+    </div>
+    <div class="hero-side"><div class="hero-stat confidence-stat"><small>CONFIDENCE</small><strong id="heroConfidence">—</strong></div><div class="hero-stat risk-stat"><small>CURRENT RISK</small><strong id="heroRisk">—</strong><span id="risk-status"></span></div></div>
+  </section>
+  <div class="result-metrics">
+    <article class="metric-card severity-metric"><span class="metric-icon">🌿</span><div><small>SEVERITY</small><strong id="severity"></strong><span>Estimated affected area</span></div><div class="severity-track"><i id="severityTrack"></i></div></article>
+    <article class="metric-card"><span class="metric-icon temp-icon">🌡️</span><div><small>TEMPERATURE</small><strong id="metricTemperature">—</strong><span>Farm weather context</span></div></article>
+    <article class="metric-card"><span class="metric-icon humidity-icon">💧</span><div><small>HUMIDITY</small><strong id="metricHumidity">—</strong><span>Relative humidity</span></div></article>
+    <article class="metric-card"><span class="metric-icon rain-icon">🌧️</span><div><small>RAINFALL</small><strong id="metricRainfall">—</strong><span>Recent / forecast</span></div></article>
+    <article class="metric-card"><span class="metric-icon soil-icon">🪴</span><div><small>SOIL MOISTURE</small><strong id="metricSoil">—</strong><span>Weather-model proxy</span></div></article>
+    <article class="metric-card"><span class="metric-icon stage-icon">🌱</span><div><small>GROWTH STAGE</small><strong id="metricStage">—</strong><span>Selected crop stage</span></div></article>
+  </div>
+  <div class="result-grid-two">
+    <article class="result-panel risk-panel" id="riskDecompositionSection"><div class="panel-heading"><span class="panel-icon">◔</span><div><h3>Risk Decomposition</h3><p>Factors contributing to the current risk assessment</p></div></div><div class="risk-decomposition" id="riskDecomposition"></div></article>
+    <article class="result-panel explain-panel"><div class="panel-heading"><span class="panel-icon">◎</span><div><h3>Why this result?</h3><p>Key factors contributing to the assessment</p></div></div><div id="explain"></div></article>
+  </div>
+  <div class="result-lower-columns">
+    <div class="result-lower-column result-lower-left">
+      <article class="result-panel forecast-panel"><div class="panel-heading"><span class="panel-icon">▦</span><div><h3>Weather-Aware 5-Day Projection</h3><p>Scenario projection using forecast environmental conditions</p></div></div><div class="forecast-grid" id="forecast"></div><div class="forecast-disclaimer"><strong>Interpretation:</strong> This is a weather-aware risk projection, not a validated temporal disease forecast.</div></article>
+      <article class="result-panel gradcam-section"><div class="panel-heading"><span class="panel-icon">✺</span><div><h3>Visual Explanation — Grad-CAM</h3><p>Image regions contributing to the model prediction</p></div></div><div class="gradcam-layout"><div class="gradcam-image-container"><img alt="Grad-CAM visualization" class="gradcam" id="preview"/></div><div class="gradcam-info"><h4>Model attention</h4><p>Grad-CAM highlights image regions that contribute to the model's prediction.</p><div class="gradcam-legend"><div class="legend-item"><span class="legend-box legend-strong"></span><span>Strong contribution</span></div><div class="legend-item"><span class="legend-box legend-medium"></span><span>Moderate contribution</span></div><div class="legend-item"><span class="legend-box legend-low"></span><span>Low contribution</span></div></div><p class="note">This visualization is not pixel-accurate lesion segmentation.</p></div></div></article>
+      <article class="result-panel research-note"><div class="panel-heading"><span class="panel-icon">▤</span><div><h3>Research Prototype Note</h3><p>How to interpret this assessment</p></div></div><p><strong>Research prototype:</strong> Disease classification is based on the trained EfficientNet-B0 model. Severity is a transparent prototype estimate based on a color heuristic. Weather-aware risk is a decision-support projection combining disease output with forecast environmental conditions; it is not a validated temporal disease forecast. Grad-CAM shows model attention and should not be interpreted as pixel-accurate lesion segmentation. Real agricultural validation is required before these outputs are presented as field-validated predictions.</p></article>
+    </div>
+    <div class="result-lower-column result-lower-right">
+      <article class="result-panel recommendation-box"><div class="panel-heading"><span class="panel-icon">🌿</span><div><h3>Recommended Action</h3><p>Suggested decision-support guidance</p></div></div><p id="rec"></p></article>
 
-        <div class="section-heading">
-
-          <div>
-
-            <div class="section-number">
+    </div>
+  </div>
+  <article class="result-panel quality-section"><div class="panel-heading"><span class="panel-icon">▧</span><div><h3>Image Quality</h3><p>Quality indicators for the uploaded image</p></div></div><div id="quality"></div></article>
+</section></section><section class="app-page page-hidden" id="page-weather"><div class="page-heading"><div><span class="eyebrow">LOCAL CONDITIONS</span><h1>Weather outlook</h1><p>Five-day forecast for your saved farm location.</p></div></div><section class="panel weather-panel surface-panel" id="weatherPanel">
+<div class="section-heading">
+<div>
+<div class="section-number">
               01
             </div>
-
-            <h2>
+<h2>
               Live Weather
             </h2>
-
-            <p>
+<p>
               Five-day forecast for your saved farm location.
             </p>
-
-          </div>
-
-          <div class="section-tag">
+</div>
+<div class="section-tag">
             LIVE WEATHER
           </div>
-
-        </div>
-
-
-        <div
-          id="weatherStatus"
-          class="weather-status"
-        >
+</div>
+<div class="weather-status" id="weatherStatus">
           Loading weather...
         </div>
-
-
-        <div
-          id="weatherForecast"
-          class="weather-grid"
-        >
-
-          <!-- JavaScript inserts five-day weather here -->
-
-        </div>
-
-
-        <div class="weather-note">
+<div class="weather-grid" id="weatherForecast">
+<!-- JavaScript inserts five-day weather here -->
+</div>
+<div class="weather-note">
 
           🌱
           Soil moisture is shown as a
@@ -478,808 +435,78 @@
           not a direct field sensor measurement.
 
         </div>
-
-      </section>
-
-
-
-      <!-- =====================================================
-           ANALYSIS INPUT
-           ===================================================== -->
-
-      <section
-        class="panel input-panel"
-      >
-
-        <div class="section-heading">
-
-          <div>
-
-            <div class="section-number">
-              02
-            </div>
-
-            <h2>
-              Analyze Field Image
-            </h2>
-
-            <p>
-              Upload a crop leaf image. Environmental
-              conditions are obtained automatically from
-              your saved farm location.
-            </p>
-
-          </div>
-
-          <div class="section-tag">
-            FIELD ANALYSIS
-          </div>
-
-        </div>
-
-
-        <form id="form">
-
-
-          <div class="analysis-input-layout">
-
-
-            <!-- =================================================
-                 IMAGE UPLOAD
-                 ================================================= -->
-
-            <div class="upload-area">
-
-              <div class="camera-icon">
-                📷
-              </div>
-
-              <h3>
-                Upload Leaf Image
-              </h3>
-
-              <p>
-                Use a clear, well-framed image
-                of the leaf.
-              </p>
-
-
-              <label class="upload-button">
-
-                <span>
-                  Choose Image
-                </span>
-
-                <input
-                  type="file"
-                  id="image"
-                  accept="image/*"
-                  required
-                >
-
-              </label>
-
-
-              <div
-                id="filename"
-                class="filename"
-              >
-                No image selected
-              </div>
-
-
-              <img
-                id="inputPreview"
-                class="input-preview hidden"
-                alt="Selected leaf preview"
-              >
-
-            </div>
-
-
-
-            <!-- =================================================
-                 FIELD PARAMETERS
-                 ================================================= -->
-
-            <div class="field-inputs">
-
-              <div class="grid">
-
-
-                <!-- CROP -->
-
-                <label>
-
-                  🌿 Crop
-
-                  <select id="crop">
-
-                    <option
-                      value="rice"
-                      selected
-                    >
-                      🌾 Rice
-                    </option>
-
-                    <option value="maize">
-                      🌽 Maize
-                    </option>
-
-                    <option value="tomato">
-                      🍅 Tomato
-                    </option>
-
-                    <option value="grape">
-                      🍇 Grape
-                    </option>
-
-                    <option value="potato">
-                      🥔 Potato
-                    </option>
-
-                    <option value="pepper">
-                      🫑 Pepper
-                    </option>
-
-                  </select>
-
-                </label>
-
-
-
-                <!-- FIELD ID -->
-
-                <label>
-
-                  🆔 Field ID
-
-                  <input
-                    id="field"
-                    value="FIELD-001"
-                    readonly
-                  >
-
-                </label>
-
-
-
-                <!-- GROWTH STAGE -->
-
-                <label>
-
-                  🌱 Growth Stage
-
-                  <select id="stage">
-
-                    <option>
-                      Seedling
-                    </option>
-
-                    <option selected>
-                      Vegetative
-                    </option>
-
-                    <option>
-                      Flowering
-                    </option>
-
-                    <option>
-                      Fruiting
-                    </option>
-
-                    <option>
-                      Maturity
-                    </option>
-
-                  </select>
-
-                </label>
-
-
-              </div>
-
-
-              <!-- =================================================
-                   AUTOMATIC ENVIRONMENT MESSAGE
-                   ================================================= -->
-
-              <div class="environment-info">
-
-                <div class="environment-info-icon">
-                  🌦️
-                </div>
-
-                <div>
-
-                  <strong>
-                    Weather is automatic
-                  </strong>
-
-                  <p>
-                    Temperature, humidity, rainfall and
-                    weather-model soil-moisture data will
-                    be obtained from your saved farm location.
-                  </p>
-
-                </div>
-
-              </div>
-
-
-              <button
-                id="analyzeButton"
-                type="submit"
-              >
-
-                <span id="buttonText">
-                  Run AI Analysis
-                </span>
-
-                <span class="button-arrow">
-                  →
-                </span>
-
-              </button>
-
-            </div>
-
-          </div>
-
-        </form>
-
-      </section>
-
-
-
-      <!-- =====================================================
-           RESULT DASHBOARD
-           ===================================================== -->
-
-      <section
-        id="result"
-        class="result-dashboard hidden"
-      >
-
-
-        <!-- RESULT HEADER -->
-
-        <div class="result-header">
-
-          <div>
-
-            <div class="section-number">
-              03
-            </div>
-
-            <h2>
-              Crop Health Assessment
-            </h2>
-
-            <p>
-              AI-generated decision-support results
-            </p>
-
-          </div>
-
-          <div class="analysis-complete">
-            ✓ ANALYSIS COMPLETE
-          </div>
-
-        </div>
-
-
-
-        <!-- MISMATCH WARNING -->
-
-        <div
-          id="mismatch"
-          class="warning hidden"
-        ></div>
-
-
-
-        <!-- =================================================
-             MAIN RESULT CARDS
-             ================================================= -->
-
-        <div class="cards">
-
-
-          <!-- DISEASE -->
-
-          <div class="result-card disease-card">
-
-            <div class="card-label">
-              🌿 AI DIAGNOSIS
-            </div>
-
-            <div
-              id="disease"
-              class="card-value disease-value"
-            ></div>
-
-            <div
-              id="disease-status"
-              class="card-subtext"
-            ></div>
-
-          </div>
-
-
-
-          <!-- CONFIDENCE -->
-
-          <div class="result-card">
-
-            <div class="card-label">
-              🎯 CONFIDENCE
-            </div>
-
-            <div
-              id="conf"
-              class="card-value"
-            ></div>
-
-            <div class="progress-bar">
-
-              <div
-                id="confidenceBar"
-                class="progress-fill"
-              ></div>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- SEVERITY -->
-
-          <div class="result-card">
-
-            <div class="card-label">
-              🧬 SEVERITY
-            </div>
-
-            <div
-              id="severity"
-              class="card-value"
-            ></div>
-
-          </div>
-
-
-
-          <!-- RISK -->
-
-          <div class="result-card risk-card">
-
-            <div class="card-label">
-              ⚠️ CURRENT RISK
-            </div>
-
-            <div
-              id="risk"
-              class="card-value"
-            ></div>
-
-            <div
-              id="risk-status"
-              class="card-subtext"
-            ></div>
-
-          </div>
-
-
-        </div>
-
-
-
-        <!-- =================================================
-             RISK DECOMPOSITION
-             ================================================= -->
-
-        <div
-          id="riskDecompositionSection"
-          class="dashboard-section"
-        >
-
-          <div class="section-title">
-
-            <div class="section-icon">
-              📊
-            </div>
-
-            <div>
-
-              <h3>
-                Risk Decomposition
-              </h3>
-
-              <p>
-                Factors contributing to the current
-                risk assessment
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <div
-            id="riskDecomposition"
-            class="risk-decomposition"
-          >
-
-            <!-- JavaScript fills this -->
-
-          </div>
-
-        </div>
-
-
-
-        <!-- =================================================
-             WHY THIS RESULT
-             ================================================= -->
-
-        <div class="dashboard-section">
-
-          <div class="section-title">
-
-            <div class="section-icon">
-              🔎
-            </div>
-
-            <div>
-
-              <h3>
-                Why this result?
-              </h3>
-
-              <p>
-                Key factors contributing to the assessment
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <div id="explain"></div>
-
-        </div>
-
-
-
-        <!-- =================================================
-             FORECAST + RECOMMENDATION
-             ================================================= -->
-
-        <div class="dashboard-two-column">
-
-
-          <!-- FORECAST -->
-
-          <div class="dashboard-box">
-
-            <div class="box-heading">
-
-              <div class="section-icon">
-                📈
-              </div>
-
-              <div>
-
-                <h3>
-                  Weather-Aware 5-Day Projection
-                </h3>
-
-                <p>
-                  Scenario projection using forecast
-                  environmental conditions
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <div
-              id="forecast"
-              class="forecast-grid"
-            ></div>
-
-
-            <div class="forecast-disclaimer">
-
-              <strong>Interpretation:</strong>
-
-              This is a weather-aware
-              <strong>risk projection</strong>,
-              not a validated temporal disease forecast.
-
-            </div>
-
-          </div>
-
-
-
-          <!-- RECOMMENDATION -->
-
-          <div class="dashboard-box recommendation-box">
-
-            <div class="box-heading">
-
-              <div class="section-icon">
-                💡
-              </div>
-
-              <div>
-
-                <h3>
-                  Recommended Action
-                </h3>
-
-                <p>
-                  Suggested decision-support guidance
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <p id="rec"></p>
-
-          </div>
-
-
-        </div>
-
-
-
-        <!-- =================================================
-             IMAGE QUALITY
-             ================================================= -->
-
-        <div class="dashboard-section quality-section">
-
-          <div class="section-title">
-
-            <div class="section-icon">
-              📷
-            </div>
-
-            <div>
-
-              <h3>
-                Image Quality
-              </h3>
-
-              <p>
-                Quality indicators for the uploaded image
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <div id="quality"></div>
-
-        </div>
-
-
-
-        <!-- =================================================
-             GRAD-CAM
-             ================================================= -->
-
-        <div class="dashboard-section gradcam-section">
-
-          <div class="section-title">
-
-            <div class="section-icon">
-              🧠
-            </div>
-
-            <div>
-
-              <h3>
-                Explainable AI — Grad-CAM
-              </h3>
-
-              <p>
-                Visualization of image regions contributing
-                to the model prediction
-              </p>
-
-            </div>
-
-          </div>
-
-
-          <div class="gradcam-layout">
-
-
-            <div class="gradcam-image-container">
-
-              <img
-                id="preview"
-                class="gradcam"
-                alt="Grad-CAM visualization"
-              >
-
-            </div>
-
-
-            <div class="gradcam-info">
-
-              <h4>
-                Model attention
-              </h4>
-
-              <p>
-                Grad-CAM highlights image regions that
-                contribute to the model's prediction.
-              </p>
-
-
-              <div class="gradcam-legend">
-
-
-                <div class="legend-item">
-
-                  <span
-                    class="legend-box legend-strong"
-                  ></span>
-
-                  <span>
-                    Strong model contribution
-                  </span>
-
-                </div>
-
-
-                <div class="legend-item">
-
-                  <span
-                    class="legend-box legend-medium"
-                  ></span>
-
-                  <span>
-                    Moderate contribution
-                  </span>
-
-                </div>
-
-
-                <div class="legend-item">
-
-                  <span
-                    class="legend-box legend-low"
-                  ></span>
-
-                  <span>
-                    Low contribution
-                  </span>
-
-                </div>
-
-
-              </div>
-
-
-              <p class="note">
-
-                Grad-CAM highlights regions contributing
-                to the model prediction. It should not be
-                interpreted as pixel-accurate lesion
-                segmentation.
-
-              </p>
-
-            </div>
-
-
-          </div>
-
-        </div>
-
-
-
-        <!-- =================================================
-             ANALYSIS HISTORY
-             ================================================= -->
-
-        <div class="dashboard-section">
-
-          <div class="section-title">
-
-            <div class="section-icon">
+</section></section><section class="app-page page-hidden" id="page-history"><div class="page-heading"><div><span class="eyebrow">YOUR RECORDS</span><h1>Analysis history</h1><p>Review previous crop-health assessments saved for this farm.</p></div></div><div class="dashboard-section surface-panel history-surface">
+<div class="section-title">
+<div class="section-icon">
               📋
             </div>
-
-            <div>
-
-              <h3>
+<div>
+<h3>
                 Recent Analysis History
               </h3>
-
-              <p>
+<p>
                 Previous crop-health assessments for this farm
               </p>
-
-            </div>
-
-          </div>
-
-
-          <div
-            id="analysisHistory"
-            class="history-list"
-          >
+</div>
+</div>
+<div class="history-list" id="analysisHistory">
 
             Loading history...
 
           </div>
-
-        </div>
-
-
-
-        <!-- =================================================
-             RESEARCH DISCLAIMER
-             ================================================= -->
-
-        <div class="research-note">
-
-          <span class="research-icon">
-            ℹ️
-          </span>
-
-          <p>
-
-            <strong>Research prototype:</strong>
-
-            Disease classification is based on the trained
-            EfficientNet-B0 model. Severity is currently a
-            transparent prototype estimate based on a color
-            heuristic. Weather-aware risk is a decision-support
-            projection combining disease output with forecast
-            environmental conditions. It is not a validated
-            temporal disease forecast.
-
-            Grad-CAM shows model attention and should not be
-            interpreted as pixel-accurate lesion segmentation.
-
-            Real agricultural validation is required before
-            these outputs are presented as field-validated
-            predictions.
-
-          </p>
-
-        </div>
-
-
-      </section>
-
-
-    </main>
-
-
-  </div>
-
-
-
-  <!-- =====================================================
+</div></section></main></div></div><script>
+(function () {
+  const labels = {overview:"Overview", monitoring:"Field monitoring", analysis:"Crop assessment", weather:"Weather outlook", history:"Analysis history"};
+  function showDashboardPage(page) {
+    const target = Object.prototype.hasOwnProperty.call(labels, page) ? page : "overview";
+    document.querySelectorAll(".app-page").forEach(el => el.classList.toggle("page-hidden", el.id !== "page-" + target));
+    document.querySelectorAll(".rail-link[data-page]").forEach(el => {
+      const active = el.dataset.page === target;
+      el.classList.toggle("active", active);
+      if (active) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+    });
+    const heading = document.getElementById("pageHeading");
+    if (heading) heading.textContent = labels[target];
+    try { history.replaceState(null, "", "#" + target); } catch (_) {}
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  window.showDashboardPage = showDashboardPage;
+  function syncProfile() {
+    const read = id => document.getElementById(id)?.textContent?.trim();
+    const set = (id, value) => { const el=document.getElementById(id); if(el && value) el.textContent=value; };
+    set("overviewFarmName", read("headerFarmName"));
+    set("overviewFarmLocation", read("farmLocation"));
+    const crop = document.getElementById("crop");
+    if (crop?.selectedOptions?.[0]) set("overviewCrop", crop.selectedOptions[0].textContent.trim());
+    const field = document.getElementById("field");
+    if (field) set("overviewFieldId", field.value);
+  }
+  function syncMonitoring() {
+    const pairs = [["disease","monitorDisease"],["severity","monitorSeverity"],["risk","monitorRisk"],["conf","monitorConfidence"]];
+    const disease = document.getElementById("disease")?.textContent?.trim();
+    const result = document.getElementById("result");
+    const hasResult = result && !result.classList.contains("hidden") && !!disease;
+    document.getElementById("monitorEmpty")?.classList.toggle("is-hidden", !!hasResult);
+    document.getElementById("monitorResults")?.classList.toggle("is-hidden", !hasResult);
+    if (hasResult) pairs.forEach(([from,to]) => {
+      const value = document.getElementById(from)?.textContent?.trim();
+      if (value) document.getElementById(to).textContent = value;
+    });
+  }
+  function bindNav() {
+    document.querySelectorAll(".rail-link[data-page], [data-go]").forEach(el => el.addEventListener("click", () => showDashboardPage(el.dataset.page || el.dataset.go)));
+    showDashboardPage(location.hash.slice(1) || "overview");
+    syncProfile(); syncMonitoring();
+    const watch = new MutationObserver(() => { syncProfile(); syncMonitoring(); });
+    ["farmLocation","headerFarmName","disease","severity","risk","conf","result"].forEach(id => { const el=document.getElementById(id); if(el) watch.observe(el,{subtree:true,childList:true,characterData:true,attributes:true}); });
+    document.getElementById("crop")?.addEventListener("change",syncProfile);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindNav); else bindNav();
+})();
+</script></div>
+<!-- =====================================================
        JAVASCRIPT
        ===================================================== -->
-
-  <script src="/static/app.js?v=5"></script>
-
+<script src="/static/app.js?v=15"></script>
 </body>
-
 </html>

@@ -1,7 +1,7 @@
 /* =========================================================
-   SMARTCROP AI
+   DRBYER
    Complete Frontend JavaScript
-   Authentication + Live Weather + AI Analysis
+   Authentication + Live Weather + Crop Assessment
    Risk Decomposition + Recommendations + History
    ========================================================= */
 
@@ -1228,7 +1228,19 @@ function initializeAnalysis() {
 
     initializeAnalysisForm();
     initializeImagePreview();
+    initializeCameraScanner();
     initializeCropSelection();
+
+    const newAssessmentButton = $("newAssessmentButton");
+    if (newAssessmentButton && newAssessmentButton.dataset.initialized !== "true") {
+        newAssessmentButton.dataset.initialized = "true";
+        newAssessmentButton.addEventListener("click", resetAssessmentView);
+    }
+
+    // The assessment page always starts at Step 2. The report is shown only
+    // after the API returns an analysis response.
+    $("inputPanel")?.classList.remove("hidden");
+    $("result")?.classList.add("hidden");
 }
 
 
@@ -1323,29 +1335,192 @@ function initializeImagePreview() {
 
             if (preview) {
 
-                const url =
-                    URL.createObjectURL(
-                        file
-                    );
-
-                preview.src =
-                    url;
-
-                preview.classList.remove(
-                    "hidden"
-                );
-
-                preview.onload =
-                    () => {
-                        URL.revokeObjectURL(
-                            url
-                        );
-                    };
+                // Keep the preview as a durable data URL. The old blob URL
+                // was revoked immediately after loading, so the result-page
+                // hero later tried to reuse an invalid image URL.
+                const reader = new FileReader();
+                reader.onload = () => {
+                    preview.src = String(reader.result || "");
+                    preview.classList.remove("hidden");
+                };
+                reader.onerror = () => {
+                    preview.classList.add("hidden");
+                    preview.removeAttribute("src");
+                };
+                reader.readAsDataURL(file);
             }
         }
     );
 }
 
+
+
+/* =========================================================
+   CAMERA SCANNER
+   ========================================================= */
+
+let scannerStream = null;
+let scannerFacingMode = "environment";
+// Keep the exact form selections used for the latest request. Some backend
+// responses may contain the farmer profile crop instead of the requested crop.
+let latestSubmittedAssessment = null;
+
+function stopScannerCamera() {
+    if (scannerStream) {
+        scannerStream.getTracks().forEach(track => track.stop());
+        scannerStream = null;
+    }
+
+    const video = $("cameraVideo");
+    if (video) video.srcObject = null;
+}
+
+function closeCameraScanner() {
+    stopScannerCamera();
+    $("cameraModal")?.classList.add("hidden");
+}
+
+async function startScannerCamera() {
+    const modal = $("cameraModal");
+    const video = $("cameraVideo");
+    const placeholder = $("cameraPlaceholder");
+    const help = $("cameraHelp");
+    const capture = $("capturePhotoButton");
+
+    if (!modal || !video) return;
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+        if (help) help.textContent = "Camera access is unavailable in this browser. Use Upload from gallery instead.";
+        if (placeholder) placeholder.textContent = "Camera unavailable";
+        modal.classList.remove("hidden");
+        return;
+    }
+
+    modal.classList.remove("hidden");
+    if (placeholder) {
+        placeholder.textContent = "Starting camera…";
+        placeholder.classList.remove("hidden");
+    }
+    if (help) help.textContent = "Allow camera permission when your browser asks.";
+    if (capture) capture.disabled = true;
+
+    stopScannerCamera();
+
+    try {
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                facingMode: { ideal: scannerFacingMode },
+                width: { ideal: 1280 },
+                height: { ideal: 960 }
+            }
+        });
+
+        video.srcObject = scannerStream;
+        await video.play();
+
+        if (placeholder) placeholder.classList.add("hidden");
+        if (help) {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            help.textContent = isMobile
+                ? "Use the rear camera where available. Position one leaf clearly inside the frame with good natural lighting. Use Switch camera if needed."
+                : "Your computer webcam is being used. Most laptops have only a front-facing webcam; use a phone's rear camera for close-up leaf scanning. Position one leaf clearly inside the frame.";
+        }
+        if (capture) capture.disabled = false;
+    } catch (error) {
+        console.error("Camera start error:", error);
+        if (placeholder) {
+            placeholder.textContent = "Unable to access camera";
+            placeholder.classList.remove("hidden");
+        }
+        if (help) {
+            help.textContent = error?.name === "NotAllowedError"
+                ? "Camera permission was denied. Allow camera access in browser settings, or upload an image from your gallery."
+                : "Camera could not start. Check that another app is not using it, or upload an image instead.";
+        }
+    }
+}
+
+function initializeCameraScanner() {
+    const open = $("openCameraButton");
+    const close = $("closeCameraButton");
+    const capture = $("capturePhotoButton");
+    const switchCamera = $("switchCameraButton");
+    const modal = $("cameraModal");
+
+    if (open && open.dataset.initialized !== "true") {
+        open.dataset.initialized = "true";
+        open.addEventListener("click", startScannerCamera);
+    }
+
+    if (close && close.dataset.initialized !== "true") {
+        close.dataset.initialized = "true";
+        close.addEventListener("click", closeCameraScanner);
+    }
+
+    if (switchCamera && switchCamera.dataset.initialized !== "true") {
+        switchCamera.dataset.initialized = "true";
+        switchCamera.addEventListener("click", async () => {
+            scannerFacingMode = scannerFacingMode === "environment" ? "user" : "environment";
+            await startScannerCamera();
+        });
+    }
+
+    if (capture && capture.dataset.initialized !== "true") {
+        capture.dataset.initialized = "true";
+        capture.addEventListener("click", () => {
+            const video = $("cameraVideo");
+            const input = $("image");
+
+            if (!video || !input || !video.videoWidth || !video.videoHeight) return;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const context = canvas.getContext("2d");
+
+            if (!context) {
+                $("cameraHelp").textContent = "Could not capture the image. Please try again or upload from gallery.";
+                return;
+            }
+
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+                if (!blob) {
+                    $("cameraHelp").textContent = "Could not create the image. Please try again.";
+                    return;
+                }
+
+                const file = new File([blob], `smartcrop-scan-${Date.now()}.jpg`, {
+                    type: "image/jpeg",
+                    lastModified: Date.now()
+                });
+
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+                input.files = transfer.files;
+                input.dispatchEvent(new Event("change", { bubbles: true }));
+                closeCameraScanner();
+            }, "image/jpeg", 0.92);
+        });
+    }
+
+    if (modal && modal.dataset.initialized !== "true") {
+        modal.dataset.initialized = "true";
+        modal.addEventListener("click", event => {
+            if (event.target === modal) closeCameraScanner();
+        });
+    }
+
+    if (document.documentElement.dataset.cameraEscapeBound !== "true") {
+        document.documentElement.dataset.cameraEscapeBound = "true";
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !$("cameraModal")?.classList.contains("hidden")) {
+                closeCameraScanner();
+            }
+        });
+    }
+}
 
 /* =========================================================
    CROP SELECTION
@@ -1446,7 +1621,7 @@ async function submitAnalysis(event) {
 
     const originalText =
         buttonText?.textContent ||
-        "Run AI Analysis";
+        "Run Assessment";
 
 
     if (button) {
@@ -1458,6 +1633,12 @@ async function submitAnalysis(event) {
             "Analyzing...";
     }
 
+
+    latestSubmittedAssessment = {
+        crop: cropInput.value,
+        growth_stage: stageInput?.value || "Vegetative",
+        field_id: fieldInput?.value || currentFarmer?.field_id || "FIELD-001"
+    };
 
     const formData =
         new FormData();
@@ -1577,13 +1758,54 @@ async function submitAnalysis(event) {
 
 
 /* =========================================================
+   TWO-STAGE ASSESSMENT FLOW
+   Step 2: input form. Step 3: report after API response.
+   ========================================================= */
+
+function showAssessmentReportView() {
+    const inputPanel = $("inputPanel");
+    const resultPanel = $("result");
+
+    if (inputPanel) {
+        inputPanel.classList.add("hidden");
+        inputPanel.style.display = "none";
+    }
+    if (resultPanel) {
+        resultPanel.classList.remove("hidden");
+        resultPanel.style.display = "block";
+    }
+}
+
+function resetAssessmentView() {
+    const resultPanel = $("result");
+    const inputPanel = $("inputPanel");
+    if (resultPanel) {
+        resultPanel.classList.add("hidden");
+        resultPanel.style.display = "none";
+    }
+    if (inputPanel) {
+        inputPanel.classList.remove("hidden");
+        inputPanel.style.display = "";
+    }
+    $("form")?.reset();
+    if ($("image")) $("image").value = "";
+    if ($("filename")) $("filename").textContent = "No image selected";
+    if ($("inputPreview")) {
+        $("inputPreview").src = "";
+        $("inputPreview").classList.add("hidden");
+    }
+    if ($("mismatch")) {
+        $("mismatch").classList.add("hidden");
+        $("mismatch").textContent = "";
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
    SHOW MAIN RESULT
    ========================================================= */
 
 function showMainResult(data) {
-
-    $("result")
-        ?.classList.remove("hidden");
 
 
     /* -----------------------------
@@ -1619,13 +1841,13 @@ function showMainResult(data) {
 
             $("disease-status")
                 .textContent =
-                `AI classification • Model ${data.model_version}`;
+                `Model classification • Version ${data.model_version}`;
 
         } else {
 
             $("disease-status")
                 .textContent =
-                "AI crop-health classification";
+                "Crop-health classification";
         }
     }
 
@@ -1741,6 +1963,8 @@ function showMainResult(data) {
         ?.classList.add("hidden");
 
 
+    updateResultHero(data);
+
     /* -----------------------------
        RISK DECOMPOSITION
        ----------------------------- */
@@ -1789,7 +2013,7 @@ function showMainResult(data) {
 
     loadAnalysisHistory();
 
-
+    showAssessmentReportView();
     scrollToResults();
 }
 
@@ -1799,9 +2023,6 @@ function showMainResult(data) {
    ========================================================= */
 
 function showMismatchResult(data) {
-
-    $("result")
-        ?.classList.remove("hidden");
 
 
     if ($("mismatch")) {
@@ -1916,6 +2137,7 @@ function showMismatchResult(data) {
     renderImageQuality(data);
     setGradcam(data);
 
+    showAssessmentReportView();
     scrollToResults();
 }
 
@@ -1958,6 +2180,28 @@ function getRiskDescription(risk) {
 /* =========================================================
    RISK DECOMPOSITION
    ========================================================= */
+
+function updateResultHero(data) {
+    const byId = (id) => document.getElementById(id);
+    const disease = data?.disease || data?.prediction || data?.predicted_class || byId("disease")?.textContent || "Crop assessment";
+    const crop = latestSubmittedAssessment?.crop || byId("crop")?.value || data?.crop || currentFarmer?.crop || "Crop";
+    const stage = latestSubmittedAssessment?.growth_stage || byId("stage")?.value || data?.growth_stage || data?.stage || byId("growth_stage")?.value || "Not specified";
+    const field = latestSubmittedAssessment?.field_id || byId("field")?.value || data?.field_id || data?.farm_id || currentFarmer?.field_id || "—";
+    const confidence = Number(data?.confidence ?? data?.confidence_score ?? 0);
+    const risk = Number(data?.risk_score ?? data?.risk ?? data?.composite_risk ?? 0);
+    const environment = data?.environment || data?.current_weather || data?.explanation?.environment || {};
+    const put = (id, value) => { const el=byId(id); if(el && value!==undefined && value!==null && String(value)!=="") el.textContent=String(value); };
+    put("heroDisease", disease); put("heroStatus", `${crop} assessment · Review the result alongside field observations.`);
+    put("heroCrop", `🌱 Crop: ${crop}`); put("heroStage", `🌿 Growth stage: ${stage}`); put("heroField", `▣ Field ID: ${field}`);
+    put("heroConfidence", `${formatPercent(confidence)}%`); put("heroRisk", `${formatPercent(risk)}%`);
+    put("metricTemperature", environment.temperature!=null ? `${formatNumber(environment.temperature)} °C` : "—");
+    put("metricHumidity", environment.humidity!=null ? `${formatNumber(environment.humidity)} %` : "—");
+    put("metricRainfall", environment.rainfall!=null ? `${formatNumber(environment.rainfall)} mm` : "—");
+    put("metricSoil", environment.soil_moisture!=null ? `${formatNumber(environment.soil_moisture)} %` : "—");
+    put("metricStage", stage);
+    const sev=Number(data?.severity_percent); const track=byId("severityTrack"); if(track && Number.isFinite(sev)) track.style.width=`${Math.max(0,Math.min(100,sev))}%`;
+    const source=byId("inputPreview")?.src; const leaf=byId("resultLeaf"); if(leaf && source && source!==location.href) leaf.src=source;
+}
 
 function renderRiskDecomposition(data) {
 
@@ -2106,6 +2350,8 @@ function renderRiskDecomposition(data) {
     };
 
 
+    const maxMagnitude = Math.max(1, ...values.map(([, value]) => Math.abs(Number(value) || 0)));
+
     container.innerHTML =
         values
             .slice(0, 6)
@@ -2138,23 +2384,15 @@ function renderRiskDecomposition(data) {
                         Number.isFinite(number)
                             ? formatSigned(number)
                             : String(value);
-
+                    const barWidth = Number.isFinite(number)
+                        ? Math.max(3, Math.min(100, Math.abs(number) / maxMagnitude * 100))
+                        : 3;
 
                     return `
                         <div class="risk-factor">
-
-                            <span>
-                                ${escapeHtml(
-                                    label
-                                )}
-                            </span>
-
-                            <strong>
-                                ${escapeHtml(
-                                    display
-                                )}
-                            </strong>
-
+                            <span>${escapeHtml(label)}</span>
+                            <strong>${escapeHtml(display)}</strong>
+                            <i class="factor-bar" style="width:${barWidth}%"></i>
                         </div>
                     `;
                 }
@@ -3147,36 +3385,60 @@ function setGradcam(data) {
 
 
     if (!gradcam) {
-
+        image.onerror = null;
+        image.onload = null;
         image.removeAttribute("src");
-
-        image.classList.add(
-            "hidden"
-        );
-
+        image.classList.add("hidden");
+        const wrap = image.closest(".gradcam-image-container");
+        if (wrap) {
+            wrap.classList.add("gradcam-unavailable");
+            wrap.setAttribute("aria-label", "Grad-CAM image was not returned by the analysis service");
+        }
         return;
     }
 
 
-    let source =
-        String(gradcam);
+    let source = String(gradcam).trim();
 
+    // JPEG base64 commonly begins with "/9j/". Do not mistake that
+    // leading slash for a website path (which causes a /9j/... 404).
+    const isJpegBase64 = source.startsWith("/9j/");
+    const isDataUrl = source.toLowerCase().startsWith("data:image/");
+    const isHttpUrl = source.startsWith("http://") || source.startsWith("https://");
+    const isProtocolRelativeUrl = source.startsWith("//");
+    const isRootRelativePath =
+        source.startsWith("/") && !isJpegBase64;
 
-    if (
-        !source.startsWith("data:")
-    ) {
-
-        source =
-            `data:image/png;base64,${source}`;
+    if (!isDataUrl && !isHttpUrl && !isProtocolRelativeUrl && !isRootRelativePath) {
+        const mimeType = source.startsWith("iVBORw0KGgo")
+            ? "image/png"
+            : "image/jpeg";
+        source = `data:${mimeType};base64,${source}`;
+    } else if (isJpegBase64) {
+        source = `data:image/jpeg;base64,${source}`;
     }
 
 
-    image.src =
-        source;
-
-    image.classList.remove(
-        "hidden"
-    );
+    image.onerror = () => {
+        image.removeAttribute("src");
+        image.classList.add("hidden");
+        const failedWrap = image.closest(".gradcam-image-container");
+        if (failedWrap) failedWrap.classList.add("gradcam-unavailable");
+    };
+    image.onload = () => {
+        const loadedWrap = image.closest(".gradcam-image-container");
+        if (loadedWrap) {
+            loadedWrap.classList.remove("gradcam-unavailable");
+            loadedWrap.removeAttribute("aria-label");
+        }
+    };
+    image.src = source;
+    image.classList.remove("hidden");
+    const wrap = image.closest(".gradcam-image-container");
+    if (wrap) {
+        wrap.classList.remove("gradcam-unavailable");
+        wrap.removeAttribute("aria-label");
+    }
 }
 
 
